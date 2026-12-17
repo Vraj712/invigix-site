@@ -13,18 +13,24 @@ export const SITE = {
 export const waLink = (line, text = 'Hello VisionTech, I have a project in mind.') =>
   `https://wa.me/${line.e164}?text=${encodeURIComponent(text)}`
 
-// Ordered like an eye chart: the biggest line first.
 export const SERVICES = [
-  { name: 'Websites', body: 'Designed for your business and built to load quickly and work on every phone.' },
-  { name: 'Online stores', body: 'Product pages, cart and checkout that make buying feel simple.' },
-  { name: 'Search visibility', body: 'Page structure, speed and wording that help people find you on Google.' },
-  { name: 'Digital marketing', body: 'Campaigns and content that bring the right visitors to your site.' },
-  { name: 'Product design and development', body: 'From a first sketch to working software your customers can use.' },
+  { id: 'web', name: 'Websites', body: 'A site designed around your business, quick to load and easy to use on any phone.' },
+  { id: 'store', name: 'Online stores', body: 'Product pages, cart and checkout that make buying simple.' },
+  { id: 'search', name: 'Search visibility', body: 'Page structure, speed and wording that help people find you on Google.' },
+  { id: 'grow', name: 'Digital marketing', body: 'Campaigns and content that bring the right visitors.' },
+  { id: 'app', name: 'Product design and development', body: 'From a first sketch to working software your customers can use.' },
 ]
 
 export const STEPS = [
   { name: 'Talk', body: 'Tell us what you do, who you serve and what is not working today.' },
-  { name: 'Plan', body: 'We agree the pages, the message and the price before any building starts.' },
+  { name: 'Plan', body: 'We agree the pages, the message and the price before building starts.' },
   { name: 'Build', body: 'You see the site as it takes shape and tell us what to change.' },
   { name: 'Launch', body: 'We put it online, check it on real screens and show you how it works.' },
+]
+
+export const FAQ = [
+  ['How much does a website cost?', 'It depends on the number of pages and the features you need. Use the planner on this page to send us your idea, and we will reply with a price for it.'],
+  ['What should I prepare before we start?', 'Your logo if you have one, a few photos, your contact details and a short list of what you sell or offer. If something is missing, we can plan around it.'],
+  ['Do I need my own web address?', 'It helps customers remember and trust you. You rent the address each year from a domain company. We can help you choose one and connect it.'],
+  ['Can you improve a website I already have?', 'Yes. Send us the link on WhatsApp and tell us what bothers you about it.'],
 ]

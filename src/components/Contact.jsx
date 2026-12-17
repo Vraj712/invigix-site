@@ -27,7 +27,7 @@ export default function Contact() {
     <section className="contact" id="contact">
       <div className="wrap contact-grid">
         <div>
-          <h2>Tell us what you want people to see.</h2>
+          <h2>Let us build your website.</h2>
           <ul className="phones">
             {SITE.lines.map((l) => (
               <li key={l.id}>
@@ -63,7 +63,7 @@ export default function Contact() {
               <label key={l.id}><input type="radio" name="line" value={l.id} defaultChecked={i === 0} />{l.place}</label>
             ))}
           </fieldset>
-          <button className="btn btn-cobalt" type="submit">Open in WhatsApp</button>
+          <button className="btn btn-green" type="submit">Open in WhatsApp</button>
           <p className="hint">This opens WhatsApp with your message ready. You press send.</p>
         </form>
       </div>

@@ -1,6 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import '@fontsource-variable/archivo/standard.css'
+import '@fontsource-variable/manrope/index.css'
 import './index.css'
 import App from './App.jsx'
 
