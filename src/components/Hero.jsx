@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
+import { ArrowDownIcon } from '@phosphor-icons/react/dist/ssr/ArrowDown'
+import Split from './Split'
+import Go from './Go'
 import { SITE, waLink } from '../site'
+
+const STARTS = ['Business website', 'Online store', 'Booking website', 'Portfolio']
 
 export default function Hero() {
   const canvas = useRef(null)
@@ -18,18 +23,21 @@ export default function Hero() {
 
   return (
     <section className="hero" id="home">
-      <div className="wrap hero-grid">
+      <Split as="h1" text="Websites that work." letters />
+      <div className={`rings ${live ? 'is-live' : ''}`} aria-hidden="true">
+        <img src="/art/rings.webp" alt="" width="1200" height="1200" fetchPriority="high" />
+        <canvas ref={canvas} />
+      </div>
+      <div className="wrap hero-foot">
         <div className="hero-copy">
-          <h1>A better website for your business.</h1>
           <p>VisionTech designs and builds websites and online stores, then helps customers find them.</p>
-          <div className="actions">
-            <a className="btn btn-green" href={waLink(SITE.lines[0])} target="_blank" rel="noreferrer">Message on WhatsApp</a>
-            <a className="btn btn-line" href="#planner">Plan your website</a>
-          </div>
+          <Go href={waLink(SITE.lines[0])}>Message on WhatsApp</Go>
         </div>
-        <div className={`rings ${live ? 'is-live' : ''}`} aria-hidden="true">
-          <img src="/art/rings.webp" alt="" width="1200" height="1200" fetchPriority="high" />
-          <canvas ref={canvas} />
+        <div className="starts">
+          <p>What do you want to build?</p>
+          {STARTS.map((s) => (
+            <a key={s} href="#planner" onClick={() => dispatchEvent(new CustomEvent('vt-plan', { detail: s }))}>{s}<ArrowDownIcon size={18} weight="bold" aria-hidden="true" /></a>
+          ))}
         </div>
       </div>
     </section>

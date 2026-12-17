@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { PhoneIcon } from '@phosphor-icons/react/dist/ssr/Phone'
 import { WhatsappLogoIcon } from '@phosphor-icons/react/dist/ssr/WhatsappLogo'
+import Split from './Split'
 import { SITE, SERVICES, waLink } from '../site'
 
 export default function Contact() {
@@ -27,7 +28,7 @@ export default function Contact() {
     <section className="contact" id="contact">
       <div className="wrap contact-grid">
         <div>
-          <h2>Let us build your website.</h2>
+          <Split text="Let us build your website." />
           <ul className="phones">
             {SITE.lines.map((l) => (
               <li key={l.id}>

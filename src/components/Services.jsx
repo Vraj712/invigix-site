@@ -1,10 +1,11 @@
+import Split from './Split'
 import { SERVICES } from '../site'
 
 export default function Services() {
   return (
     <section className="services" id="services">
       <div className="wrap">
-        <h2 className="reveal">Everything your business needs online.</h2>
+        <Split text="Everything your business needs online." />
         <ul className="bento">
           {SERVICES.map((s) => (
             <li key={s.id} className={`cell cell-${s.id} reveal`}>

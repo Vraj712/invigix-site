@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { useMotionValueEvent, useScroll } from 'motion/react'
+import Split from './Split'
 import { STEPS } from '../site'
 
 const TRACK = 'M20 60C150 60 150 190 300 190S430 70 580 70 720 190 870 190 1010 40 1180 40'
@@ -26,7 +27,7 @@ export default function Process() {
     <section className="process" id="process" ref={section}>
       <div className="process-pin">
         <div className="wrap">
-          <h2>From first message to live website.</h2>
+          <Split text="From first message to live website." />
           <svg viewBox="0 -10 1200 225" aria-hidden="true">
             <path ref={track} d={TRACK} fill="none" stroke="#cfe6da" strokeWidth="16" strokeLinecap="round" />
             <path ref={trail} className="trail" d={TRACK} pathLength="1" fill="none" stroke="var(--green-2)" strokeWidth="16" strokeLinecap="round" />

@@ -4,7 +4,7 @@ import {
 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
-const COLORS = ['#0b5d46', '#12805f', '#2fa87f', '#8fd9b8']
+const COLORS = ['#1a8f6c', '#3fc295', '#a6ecce', '#f4fbf7']
 
 // Draws the turning rings. Returns a function that cleans everything up.
 export function startRings(canvas, { still }) {

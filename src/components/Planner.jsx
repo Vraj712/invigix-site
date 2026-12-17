@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion, MotionConfig } from 'motion/react'
 import { CalendarBlankIcon } from '@phosphor-icons/react/dist/ssr/CalendarBlank'
 import { CheckIcon } from '@phosphor-icons/react/dist/ssr/Check'
@@ -14,6 +14,8 @@ import { TranslateIcon } from '@phosphor-icons/react/dist/ssr/Translate'
 import { UsersIcon } from '@phosphor-icons/react/dist/ssr/Users'
 import { WhatsappLogoIcon } from '@phosphor-icons/react/dist/ssr/WhatsappLogo'
 import { WrenchIcon } from '@phosphor-icons/react/dist/ssr/Wrench'
+import Go from './Go'
+import Split from './Split'
 import { SITE, waLink } from '../site'
 
 const TYPES = {
@@ -30,6 +32,12 @@ const EXTRAS = [
 export default function Planner() {
   const [type, setType] = useState('Business website')
   const [extras, setExtras] = useState(['WhatsApp button'])
+  // The choices at the top of the page start the plan.
+  useEffect(() => {
+    const pick = (e) => setType(e.detail)
+    addEventListener('vt-plan', pick)
+    return () => removeEventListener('vt-plan', pick)
+  }, [])
   const toggle = (x) => setExtras((e) => (e.includes(x) ? e.filter((y) => y !== x) : [...e, x]))
   const parts = [...TYPES[type], ...EXTRAS.filter(([n]) => extras.includes(n))]
   const message = `Hello VisionTech, I planned my website.\nType: ${type}\nParts: ${parts.map(([n]) => n).join(', ')}\n\nCan you send me a price?`
@@ -38,7 +46,7 @@ export default function Planner() {
     <section className="planner" id="planner">
       <div className="wrap planner-grid">
         <div className="planner-form">
-          <h2>Plan your website right here.</h2>
+          <Split text="Plan your website right here." />
           <p className="lead">Choose what you need and watch the page come together. Then send us the plan.</p>
           <fieldset>
             <legend>What kind of website?</legend>
@@ -56,7 +64,7 @@ export default function Planner() {
               ))}
             </div>
           </fieldset>
-          <a className="btn btn-amber" href={waLink(SITE.lines[0], message)} target="_blank" rel="noreferrer">Send this plan on WhatsApp</a>
+          <Go href={waLink(SITE.lines[0], message)}>Send this plan on WhatsApp</Go>
         </div>
         <MotionConfig reducedMotion="user">
           <div className="sheet" aria-live="polite" aria-label="Your plan">
