@@ -1,0 +1,11 @@
+# VisionTech
+
+> VisionTech designs and builds websites and online stores, then helps customers find them.
+
+Services: websites, online stores, search visibility, digital marketing, product design and development.
+
+Contact: Malta +356 9979 4792, India +91 63533 36958 (phone and WhatsApp).
+
+## Pages
+
+- [Home](https://visiontech-site.vercel.app/): services, approach, process and contact

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://visiontech-site.vercel.app/sitemap.xml

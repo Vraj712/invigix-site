@@ -1,51 +1,36 @@
-import React, { useState, useEffect } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { Logo, Chart } from './components/Glyphs'
+import Hero from './components/Hero'
+import Compare from './components/Compare'
+import Services from './components/Services'
+import Steps from './components/Steps'
+import Contact from './components/Contact'
 
-// Import all components
-import Preloader from './components/Preloader';
-import Navbar from './components/Navbar';
-import Hero from './components/Hero';
-import Services from './components/Services';
-import Portfolio from './components/Portfolio';
-import Testimonials from './components/Testimonials'; // New
-import Footer from './components/Footer';             // New
-import CustomCursor from './components/CustomCursor';
+const LINKS = [['Services', '#services'], ['Our approach', '#about'], ['Process', '#process'], ['Contact', '#contact']]
 
-function App() {
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    if (isLoading) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-  }, [isLoading]);
-
+export default function App() {
   return (
-    <div className="font-sans antialiased text-dark bg-white overflow-x-hidden">
-      
-      <div className="hidden lg:block">
-        <CustomCursor />
-      </div>
-
-      <AnimatePresence mode="wait">
-        {isLoading && <Preloader setLoading={setIsLoading} />}
-      </AnimatePresence>
-
-      <Navbar />
-      <main>
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="top">
+        <div className="wrap">
+          <a href="#home" aria-label="VisionTech home"><Logo /></a>
+          <nav aria-label="Main">{LINKS.map(([t, h]) => <a key={h} href={h}>{t}</a>)}</nav>
+        </div>
+      </header>
+      <main id="main">
         <Hero />
         <Services />
-        <Portfolio />
-        
-        {/* The Final Sections */}
-        <Testimonials />
-        <Footer />
-        
+        <Compare />
+        <Steps />
+        <Contact />
       </main>
-    </div>
-  );
+      <footer>
+        <div className="wrap">
+          <Chart className="foot-chart" />
+          <nav aria-label="Footer">{LINKS.map(([t, h]) => <a key={h} href={h}>{t}</a>)}</nav>
+          <p>© 2026 VisionTech</p>
+        </div>
+      </footer>
+    </>
+  )
 }
-
-export default App;
