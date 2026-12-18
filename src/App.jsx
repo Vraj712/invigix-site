@@ -45,7 +45,7 @@ export default function App() {
       <footer>
         <div className="wrap">
           <nav aria-label="Footer">{LINKS.map(([t, h]) => <a key={h} href={h}>{t}</a>)}</nav>
-          <p>© 2026 VisionTech</p>
+          <p><a href="/privacy">Privacy</a><a href="/terms">Terms</a>© 2026 VisionTech</p>
           <Logo className="logo-huge" />
         </div>
       </footer>

@@ -65,7 +65,7 @@ export default function Contact() {
             ))}
           </fieldset>
           <button className="btn btn-green" type="submit">Open in WhatsApp</button>
-          <p className="hint">This opens WhatsApp with your message ready. You press send.</p>
+          <p className="hint">This opens WhatsApp with your message ready. You press send. We use what you send only to reply and plan your project. See our <a href="/privacy">privacy policy</a>.</p>
         </form>
       </div>
     </section>

@@ -4,6 +4,10 @@ export const SITE = {
   url: 'https://visiontech-site.vercel.app',
   // Add an email address here when you have one, for example 'hello@yourdomain.com'.
   email: '',
+  // Shown on the Privacy and Terms pages. Use the real legal name and business address.
+  owner: '',
+  address: '',
+  registration: '', // company or VAT number, once there is one
   lines: [
     { id: 'malta', place: 'Malta', label: '+356 9979 4792', e164: '35699794792' },
     { id: 'india', place: 'India', label: '+91 63533 36958', e164: '916353336958' },
