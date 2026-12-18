@@ -1,3 +1,7 @@
 {
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/:path*", "has": [{ "type": "host", "value": "invigix-site-r43l.vercel.app" }], "destination": "https://visiontech-site.vercel.app/:path*", "permanent": true },
+    { "source": "/:path*", "has": [{ "type": "host", "value": "visiontech-malta.vercel.app" }], "destination": "https://visiontech-site.vercel.app/:path*", "permanent": true }
+  ]
 }
