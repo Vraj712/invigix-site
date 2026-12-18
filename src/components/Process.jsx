@@ -11,7 +11,10 @@ export default function Process() {
   const trail = useRef(null)
   const ball = useRef(null)
   const [step, setStep] = useState(0)
-  const { scrollYProgress } = useScroll({ target: section, offset: ['start start', 'end end'] })
+  // Phones and short screens do not pin this section (it would not fit), so the ball
+  // moves while the section scrolls past instead.
+  const flat = typeof window !== 'undefined' && matchMedia('(max-width: 760px), (max-height: 640px)').matches
+  const { scrollYProgress } = useScroll({ target: section, offset: flat ? ['start 0.75', 'end 0.85'] : ['start start', 'end end'] })
 
   // The ball follows the page scroll. It moves directly, without re-rendering React.
   useMotionValueEvent(scrollYProgress, 'change', (v) => {

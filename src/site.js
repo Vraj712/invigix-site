@@ -38,3 +38,9 @@ export const FAQ = [
   ['Do I need my own web address?', 'It helps customers remember and trust you. You rent the address each year from a domain company. We can help you choose one and connect it.'],
   ['Can you improve a website I already have?', 'Yes. Send us the link on WhatsApp and tell us what bothers you about it.'],
 ]
+
+// Real client work only. Add a project once the client has agreed to be shown here.
+// The "Our work" section and its menu link appear by themselves when this list is not empty.
+// Example:
+// { name: 'Smith Roofing', place: 'Leeds, UK', kind: 'Business website', status: 'In progress', url: '', image: '/work/smith.webp' },
+export const PROJECTS = []

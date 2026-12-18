@@ -5,13 +5,14 @@ import Band from './components/Band'
 import Statement from './components/Statement'
 import Go from './components/Go'
 import Services from './components/Services'
+import Work from './components/Work'
 import Planner from './components/Planner'
 import Process from './components/Process'
 import Faq from './components/Faq'
 import Contact from './components/Contact'
-import { SITE, waLink } from './site'
+import { SITE, waLink, PROJECTS } from './site'
 
-const LINKS = [['Services', '#services'], ['Planner', '#planner'], ['Process', '#process'], ['Questions', '#questions'], ['Contact', '#contact']]
+const LINKS = [['Services', '#services'], ...(PROJECTS.length ? [['Our work', '#work']] : []), ['Planner', '#planner'], ['Process', '#process'], ['Questions', '#questions'], ['Contact', '#contact']]
 
 export default function App() {
   useEffect(() => {
@@ -37,6 +38,7 @@ export default function App() {
         <Band />
         <Statement />
         <Services />
+        <Work />
         <Planner />
         <Process />
         <Faq />
