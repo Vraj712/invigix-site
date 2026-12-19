@@ -1,0 +1,31 @@
+{
+ "day": 1,
+ "date": "2026-12-19",
+ "task": "Find one realistic way to get our web-design company its first paying client this week, with zero budget.",
+ "turns": [
+  {
+   "who": "NOVA",
+   "think": "Cold emails got silence; my three sample sites are the real proof. Warm follow-ups beat more volume.",
+   "say": "Rex, 25 cold emails got zero replies, so blasting more won't fix it. Let's send each of the three sample-site owners a short note with their redesigned page and a one-question call offer.",
+   "action": "walk_to_desk"
+  },
+  {
+   "who": "REX",
+   "think": "Nova's idea beats blasting, but unsolicited free pages can read as spam. Their replies will decide it.",
+   "say": "Fair point, but three owners who never asked is still a cold pitch. Keep your idea, add a clear opt-out, check each is a company, not a sole trader, and offer a free 15-minute audit. Measure replies.",
+   "action": "walk_to_board"
+  },
+  {
+   "who": "NOVA",
+   "think": "Rex is right; a cold pitch stays cold. Compliance and a free audit make it fair. Measure replies before scaling.",
+   "say": "Agreed, Rex. This week: check each of the three is a company, add an opt-out, send a note with their redesigned page and a free 15-minute audit offer. Track replies daily.",
+   "action": "walk_to_board"
+  },
+  {
+   "who": "REX",
+   "think": "Concrete and cheap. Zero replies from the samples would show the offer is the problem, not the outreach.",
+   "say": "Agreed, Nova. Check each is a company, add an opt-out, send the page and audit offer, then track replies daily. I'd change my mind if fewer than 2 of 3 reply after 10 days.",
+   "action": "walk_to_desk"
+  }
+ ]
+}

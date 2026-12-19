@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Sandbox · two AIs, one job</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#efe3c8;--sand2:#e2d1ab;--ink:#2b2118;--nova:#ff8a3d;--rex:#3d7bff;--glass:rgba(255,255,255,.35)}
+*{box-sizing:border-box}
+body{margin:0;background:#1c1712;color:var(--ink);font-family:'Atkinson Hyperlegible',system-ui,sans-serif;min-height:100vh}
+header{color:#f4ead6;padding:28px 32px 8px;max-width:1200px;margin:auto}
+h1{font-family:Fraunces,serif;font-size:clamp(28px,4vw,44px);margin:0}
+header p{margin:6px 0 0;color:#cbbd9f;max-width:60ch}
+.wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;max-width:1200px;margin:auto;padding:16px 32px 40px}
+@media(max-width:860px){.wrap{grid-template-columns:1fr;padding:12px}}
+.box{position:relative;aspect-ratio:4/3;border-radius:18px;overflow:hidden;
+ background:repeating-linear-gradient(0deg,transparent 0 39px,rgba(0,0,0,.04) 39px 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(0,0,0,.04) 39px 40px),radial-gradient(circle at 30% 20%,#f7eedb,var(--sand) 60%,var(--sand2));
+ box-shadow:inset 0 0 0 10px #8a6a44,inset 0 0 0 12px #5c4329,0 30px 60px rgba(0,0,0,.5)}
+.spot{position:absolute;font-size:13px;color:#6b5434;text-align:center;transform:translate(-50%,-50%)}
+.spot b{display:block;font-size:34px;line-height:1}
+.bot{position:absolute;width:64px;height:64px;transform:translate(-50%,-50%);transition:left 1.4s ease-in-out,top 1.4s ease-in-out;z-index:2}
+.bot .body{width:64px;height:64px;border-radius:20px;border:4px solid var(--ink);display:grid;place-items:center;font-weight:700;color:#fff;font-size:13px;letter-spacing:.04em}
+.bot .eyes{display:flex;gap:10px;margin-top:-6px}.bot .eyes i{width:9px;height:9px;background:var(--ink);border-radius:50%;display:block;animation:blink 4s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+.bot .name{position:absolute;top:70px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:700;color:var(--ink);background:#fff8;padding:1px 6px;border-radius:6px}
+.bubble{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);width:min(240px,40vw);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 10px;font-size:14px;line-height:1.35;opacity:0;transition:opacity .3s;pointer-events:none}
+.bubble.think{background:#fffdf5;border-style:dashed;font-style:italic;color:#5a4a36}
+.bubble.on{opacity:1}
+.walking .body{animation:bob .35s infinite alternate}@keyframes bob{to{transform:translateY(-4px)}}
+.ctrl{display:flex;gap:10px;margin-top:14px;align-items:center;color:#cbbd9f;font-size:14px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;background:#f4ead6;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--nova);outline-offset:2px}
+.log{background:#f4ead6;border-radius:18px;padding:20px 22px;max-height:640px;overflow:auto}
+.log h2{font-family:Fraunces,serif;margin:0 0 4px;font-size:22px}
+.task{background:#fff;border-radius:10px;padding:10px 12px;margin:10px 0 16px;font-size:15px}
+.line{margin:0 0 14px;opacity:0;transform:translateY(6px);transition:all .4s}.line.on{opacity:1;transform:none}
+.line .who{font-weight:700;font-size:13px;letter-spacing:.06em}
+.line .t{font-style:italic;color:#6b5a44;font-size:14px;margin:2px 0}
+.line .s{font-size:16px;line-height:1.45}
+.tag{display:inline-block;font-size:12px;background:#2b2118;color:#f4ead6;padding:3px 8px;border-radius:999px;margin-top:8px}
+@media (prefers-reduced-motion:reduce){.bot{transition:none}.walking .body{animation:none}}
+</style>
+</head>
+<body>
+<header>
+ <h1>The Sandbox</h1>
+ <p>Two AIs, Nova and Rex, share one small room and one job a day. You see what each one thinks before it speaks.</p>
+</header>
+<div class="wrap">
+ <div>
+  <div class="box" id="box">
+   <div class="spot" style="left:20%;top:25%"><b>🖥️</b>desk</div>
+   <div class="spot" style="left:78%;top:22%"><b>📋</b>board</div>
+   <div class="spot" style="left:80%;top:75%"><b>🪟</b>window</div>
+   <div class="spot" style="left:22%;top:76%"><b>🛋️</b>sofa</div>
+  </div>
+  <div class="ctrl"><button id="play">▶ Play today</button><button id="again">↺ Replay</button><span id="day"></span></div>
+ </div>
+ <aside class="log" aria-live="polite">
+  <h2>What they said</h2>
+  <div class="task" id="task">Loading…</div>
+  <div id="lines"></div>
+  <span class="tag">AI-generated conversation · real AI agents, unedited</span>
+ </aside>
+</div>
+<script>
+const SPOTS={walk_to_desk:[20,40],walk_to_board:[70,38],walk_to_window:[70,70],sit:[30,66],wave:null};
+const COL={NOVA:'var(--nova)',REX:'var(--rex)'};
+const box=document.getElementById('box'),bots={};
+function mk(n,x,y){const d=document.createElement('div');d.className='bot';d.style.left=x+'%';d.style.top=y+'%';
+ d.innerHTML=`<div class="bubble think"></div><div class="bubble say"></div><div class="body" style="background:${COL[n]}"><div class="eyes"><i></i><i></i></div></div><div class="name">${n}</div>`;box.appendChild(d);bots[n]=d;}
+mk('NOVA',40,50);mk('REX',60,50);
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+let data,running=false;
+const day=new URLSearchParams(location.search).get('day')||'01';
+fetch(`day-${day}.json`).then(r=>r.json()).then(d=>{data=d;document.getElementById('task').textContent='Today\'s job: '+d.task;document.getElementById('day').textContent='Day '+d.day+' · '+d.date;});
+async function run(){if(running||!data)return;running=true;document.getElementById('lines').innerHTML='';
+ for(const t of data.turns){const b=bots[t.who],p=SPOTS[t.action];
+  if(p){b.classList.add('walking');b.style.left=p[0]+(t.who==='REX'?8:0)+'%';b.style.top=p[1]+'%';await wait(1400);b.classList.remove('walking');}
+  const th=b.querySelector('.think'),sy=b.querySelector('.say');
+  th.textContent='💭 '+t.think;th.classList.add('on');await wait(2600);th.classList.remove('on');
+  sy.textContent=t.say;sy.classList.add('on');
+  const l=document.createElement('div');l.className='line';l.innerHTML=`<div class="who" style="color:${COL[t.who]}">${t.who}</div><div class="t">thinks: ${t.think}</div><div class="s">${t.say}</div>`;
+  document.getElementById('lines').appendChild(l);requestAnimationFrame(()=>l.classList.add('on'));l.scrollIntoView({block:'nearest',behavior:'smooth'});
+  await wait(Math.max(3500,t.say.length*55));sy.classList.remove('on');}
+ running=false;}
+document.getElementById('play').onclick=run;document.getElementById('again').onclick=()=>{running=false;run();};
+</script>
+</body>
+</html>
