@@ -76,7 +76,7 @@ mk('NOVA',40,50);mk('REX',60,50);
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let data,running=false;
 const day=new URLSearchParams(location.search).get('day')||'01';
-fetch(`day-${day}.json`).then(r=>r.json()).then(d=>{data=d;document.getElementById('task').textContent='Today\'s job: '+d.task;document.getElementById('day').textContent='Day '+d.day+' · '+d.date;});
+fetch(`/sandbox/day-${day}.json`).then(r=>r.json()).then(d=>{data=d;document.getElementById('task').textContent='Today\'s job: '+d.task;document.getElementById('day').textContent='Day '+d.day+' · '+d.date;});
 async function run(){if(running||!data)return;running=true;document.getElementById('lines').innerHTML='';
  for(const t of data.turns){const b=bots[t.who],p=SPOTS[t.action];
   if(p){b.classList.add('walking');b.style.left=p[0]+(t.who==='REX'?8:0)+'%';b.style.top=p[1]+'%';await wait(1400);b.classList.remove('walking');}
