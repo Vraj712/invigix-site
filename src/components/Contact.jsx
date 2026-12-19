@@ -28,6 +28,7 @@ export default function Contact() {
     <section className="contact" id="contact">
       <div className="wrap contact-grid">
         <div>
+          <span className="tag" aria-hidden="true">( Contact )</span>
           <Split text="Let us build your website." />
           <ul className="phones">
             {SITE.lines.map((l) => (

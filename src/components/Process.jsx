@@ -30,11 +30,12 @@ export default function Process() {
     <section className="process" id="process" ref={section}>
       <div className="process-pin">
         <div className="wrap">
+          <span className="tag" aria-hidden="true">( How it works )</span>
           <Split text="From first message to live website." />
           <svg viewBox="0 -10 1200 225" aria-hidden="true">
-            <path ref={track} d={TRACK} fill="none" stroke="#cfe6da" strokeWidth="16" strokeLinecap="round" />
-            <path ref={trail} className="trail" d={TRACK} pathLength="1" fill="none" stroke="var(--green-2)" strokeWidth="16" strokeLinecap="round" />
-            <g ref={ball} transform="translate(20 35)"><circle r="19" fill="var(--amber)" /><circle cx="-6" cy="-7" r="5" fill="#ffe1a0" /></g>
+            <path ref={track} d={TRACK} fill="none" stroke="#2a241e" strokeWidth="16" strokeLinecap="round" />
+            <path ref={trail} className="trail" d={TRACK} pathLength="1" fill="none" stroke="var(--amber)" strokeWidth="16" strokeLinecap="round" />
+            <g ref={ball} transform="translate(20 35)"><circle r="19" fill="var(--amber)" /><circle cx="-6" cy="-7" r="5" fill="#ffe0c2" /></g>
           </svg>
           <ol>
             {STEPS.map((s, i) => (

@@ -4,7 +4,7 @@ import {
 } from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 
-const COLORS = ['#1a8f6c', '#3fc295', '#a6ecce', '#f4fbf7']
+const COLORS = ['#8a3300', '#ee6a0c', '#ff9c47', '#ffe2c2']
 
 // Draws the turning rings. Returns a function that cleans everything up.
 export function startRings(canvas, { still }) {
@@ -30,7 +30,7 @@ export function startRings(canvas, { still }) {
     group.add(ring)
     return ring
   })
-  const ball = new Mesh(new SphereGeometry(0.6, 48, 48), shine('#ffb01f'))
+  const ball = new Mesh(new SphereGeometry(0.6, 48, 48), shine('#fffaf2'))
   group.add(ball)
 
   const aim = { x: 0, y: 0 }
